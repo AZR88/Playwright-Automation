@@ -2,29 +2,25 @@ import { test, expect } from '@playwright/test';
 import { ArticlesResponseSchema } from '../../schemas/article.schema';
 
 test('GET /api/articles - Validasi Kontrak Data Backend', async ({ request }) => {
-    
-    // 1. Tembak API yang BENAR hasil investigasi, lengkapi dengan Headers penyamaran
-    const response = await request.get('https://api.realworld.show/api/articles?limit=1', {
-        headers: {
-            'Accept': 'application/json',
-            'Referer': 'https://demo.realworld.show/'
-        }
-    });
-    
-    // 2. Validasi Jaringan: Harus 200 OK
-    expect(response.status()).toBe(200);
+  const response = await request.get('https://api.realworld.show/api/articles?limit=1', {
+    headers: {
+      Accept: 'application/json',
+      Referer: 'https://demo.realworld.show/',
+    },
+  });
 
-    // 3. Ekstrak isi JSON dari server
-    const responseBody = await response.json();
+  expect(response.status()).toBe(200);
 
-    // 4. EKSEKUSI PENJAGA GERBANG (Zod)
-    const validation = ArticlesResponseSchema.safeParse(responseBody);
+  // Gunakan tipe 'unknown' alih-alih 'any' karena data dari jaringan belum tervalidasi
+  const responseBody: unknown = await response.json();
 
-    // Praktik Terbaik: Jadikan satu baris asersi.
-    // Jika gagal, ia akan mencetak otomatis detail JSON-nya.
-    const errorMessage = validation.error ? JSON.stringify(validation.error.format(), null, 2) : "";
-    expect(validation.success, `PELANGGARAN SKEMA BACKEND:\n${errorMessage}`).toBeTruthy();
+  // Eksekusi validasi skema Zod
+  const validation = ArticlesResponseSchema.safeParse(responseBody);
 
-    // Pastikan Zod lolos
-    expect(validation.success).toBeTruthy();
+  // Format pesan error tanpa ternary di dalam blok asersi utama
+  const errorDetail = !validation.success
+    ? JSON.stringify(validation.error.format(), null, 2)
+    : 'Valid';
+
+  expect(validation.success, `PELANGGARAN SKEMA BACKEND:\n${errorDetail}`).toBe(true);
 });

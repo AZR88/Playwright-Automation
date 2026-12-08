@@ -36,15 +36,15 @@ export default defineConfig({
 
     {
       name: 'chromium',
-      use: { 
+      use: {
         ...devices['Desktop Chrome'],
-        storageState: 'playwright/.auth/chromium.json', 
+        storageState: 'playwright/.auth/chromium.json',
       },
       dependencies: ['setup'],
     },
     {
       name: 'firefox',
-      use: { 
+      use: {
         ...devices['Desktop Firefox'],
         storageState: 'playwright/.auth/firefox.json',
       },
@@ -52,7 +52,7 @@ export default defineConfig({
     },
     {
       name: 'webkit',
-      use: { 
+      use: {
         ...devices['Desktop Safari'],
         storageState: 'playwright/.auth/webkit.json',
       },
@@ -80,15 +80,14 @@ export default defineConfig({
     // },
   ],
 
-  timeout: 20 * 1000, 
+  timeout: 20 * 1000,
 
   expect: {
     // 2. ASSERTION TIMEOUT
     // Batas waktu metode `expect()` menunggu elemen UI muncul atau berubah wujud.
     // Default: 5000ms (5 detik). Ubah menjadi 10 detik jika rendering UI aplikasi sangat berat.
-    timeout: 10000, 
+    timeout: 10000,
   },
-
 
   /* Run your local dev server before starting the tests */
   // webServer: {
@@ -96,8 +95,4 @@ export default defineConfig({
   //   url: 'http://localhost:3000',
   //   reuseExistingServer: !process.env.CI,
   // },
-
-  
-    
-  
 });
