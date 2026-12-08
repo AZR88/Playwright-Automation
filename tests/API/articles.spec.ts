@@ -18,9 +18,10 @@ test('GET /api/articles - Validasi Kontrak Data Backend', async ({ request }) =>
   const validation = ArticlesResponseSchema.safeParse(responseBody);
 
   // Format pesan error tanpa ternary di dalam blok asersi utama
-  const errorDetail = !validation.success
-    ? JSON.stringify(validation.error.format(), null, 2)
-    : 'Valid';
+  expect(
+    validation.success,
+    `PELANGGARAN SKEMA BACKEND:\n${JSON.stringify(validation.error?.format() ?? {}, null, 2)}`,
+  ).toBe(true);
 
   expect(validation.success, `PELANGGARAN SKEMA BACKEND:\n${errorDetail}`).toBe(true);
 });

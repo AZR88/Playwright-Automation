@@ -21,7 +21,6 @@ interface StorageStateData {
 }
 
 export const test = base.extend<ApiFixtures>({
-  // eslint-disable-next-line no-empty-pattern
   authRequest: async ({}, use) => {
     const authFilePath = path.resolve('playwright/.auth/chromium.json');
     if (!fs.existsSync(authFilePath)) {

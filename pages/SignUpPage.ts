@@ -1,24 +1,35 @@
 import { Page, Locator } from '@playwright/test';
 
 export class SignUpPage {
-  private readonly page: Page;
-  private readonly SignUpNavButton: Locator;
-  private readonly emailInput: Locator;
-  private readonly passwordInput: Locator;
-  private readonly submitButton: Locator;
+  readonly page: Page;
+  readonly signUpNavLink: Locator;
+  readonly usernameInput: Locator;
+  readonly emailInput: Locator;
+  readonly passwordInput: Locator;
+  readonly signUpButton: Locator;
+  readonly errorMessages: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.SignUpNavButton = page.getByRole('link', { name: 'Sign up' });
+    this.signUpNavLink = page.getByRole('link', { name: 'Sign up' });
+    this.usernameInput = page.getByPlaceholder('Username');
     this.emailInput = page.getByPlaceholder('Email');
     this.passwordInput = page.getByPlaceholder('Password');
-    this.submitButton = page.getByRole('button', { name: 'Sign in' });
+    this.signUpButton = page.getByRole('button', { name: 'Sign up' });
+    this.errorMessages = page.locator('.error-messages');
   }
 
-  async login(email: string, password: string): Promise<void> {
-    await this.SignUpNavButton.click();
+  async navigasiKeSignUp(): Promise<void> {
+    await this.signUpNavLink.click();
+  }
+
+  async fillRegistrationForm(username: string, email: string, password: string): Promise<void> {
+    await this.usernameInput.fill(username);
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
-    await this.submitButton.click();
+  }
+
+  async submitSignUp(): Promise<void> {
+    await this.signUpButton.click();
   }
 }
